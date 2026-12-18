@@ -10,13 +10,10 @@ load_dotenv(override=True)
 MODEL = os.getenv("OPENAI_MODEL", "gpt-4o-mini")
 st.set_page_config(page_title="Document Chatbot", page_icon="📄", layout="wide")
 
-
-
 def db():
     c = sqlite3.connect("docs.db")
     c.row_factory = sqlite3.Row
     return c
-
 
 with db() as c:
     c.execute(
@@ -25,7 +22,6 @@ with db() as c:
         updated_at TEXT DEFAULT CURRENT_TIMESTAMP)"""
     )
 
-
 def extract_text(f) -> str:
     data = f.getvalue()
     if f.name.lower().endswith(".pdf"):
@@ -33,11 +29,9 @@ def extract_text(f) -> str:
         return "\n".join(p.extract_text() or "" for p in PdfReader(io.BytesIO(data)).pages)
     return data.decode("utf-8", errors="ignore")
 
-
 def add_doc(f):
     with db() as c:
         c.execute("INSERT INTO documents(name, content) VALUES (?,?)", (f.name, extract_text(f)))
-
 
 def update_doc(doc_id, f):
     with db() as c:
@@ -45,7 +39,6 @@ def update_doc(doc_id, f):
             "UPDATE documents SET name=?, content=?, updated_at=CURRENT_TIMESTAMP WHERE id=?",
             (f.name, extract_text(f), doc_id),
         )
-
 
 def delete_doc(doc_id):
     with db() as c:
@@ -111,7 +104,7 @@ with st.sidebar:
     if api_key:
         st.caption(f"Using key ending in …{api_key[-4:]}")
     st.divider()
-    st.header("📁 Documents")
+    st.header("Documents")
 
     new = st.file_uploader("Upload documents", type=["txt", "md", "pdf"],
                            accept_multiple_files=True, key=f"up{st.session_state.get('up_n', 0)}")
