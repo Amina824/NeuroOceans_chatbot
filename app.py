@@ -5,13 +5,13 @@ import streamlit as st
 from dotenv import load_dotenv
 from openai import OpenAI
 
-load_dotenv(override=True)  # reads OPENAI_API_KEY and OPENAI_MODEL from .env
+load_dotenv(override=True) 
 
 MODEL = os.getenv("OPENAI_MODEL", "gpt-4o-mini")
 st.set_page_config(page_title="Document Chatbot", page_icon="📄", layout="wide")
 
 
-# ---------- storage ----------
+
 def db():
     c = sqlite3.connect("docs.db")
     c.row_factory = sqlite3.Row
@@ -59,7 +59,6 @@ def list_docs():
         ).fetchall()
 
 
-# ---------- retrieval ----------
 def tokens(s):
     return re.findall(r"\w+", s.lower())
 
@@ -104,7 +103,6 @@ def ask_llm(question, history, api_key):
     return resp.choices[0].message.content, sorted({n for n, _ in hits})
 
 
-# ---------- sidebar: document management ----------
 with st.sidebar:
     api_key = st.text_input("OpenAI API key", type="password",
                             value=os.getenv("OPENAI_API_KEY", ""),
@@ -137,7 +135,7 @@ with st.sidebar:
                 delete_doc(d["id"])
                 st.rerun()
 
-# ---------- main: chat ----------
+
 st.title("📄 Chat with your documents")
 
 if "messages" not in st.session_state:
