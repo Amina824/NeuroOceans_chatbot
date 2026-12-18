@@ -1,0 +1,19 @@
+# Secrets
+.env
+
+# Local database (uploaded documents)
+docs.db
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# Streamlit
+.streamlit/secrets.toml
+
+# OS / editor
+.DS_Store
+.vscode/
+.idea/
